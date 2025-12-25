@@ -16,6 +16,7 @@ public class Action {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    @Column(unique = true)
     private String titre;
     private String description;
     private Date dateCreation;

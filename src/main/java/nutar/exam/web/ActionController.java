@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.sql.Date;
+
 @Controller
 public class ActionController {
 
@@ -25,14 +27,17 @@ public class ActionController {
     @GetMapping("ajouterAction")
     public String ajouterAction(Model model)
     {
+        Action action = new Action();
         model.addAttribute("action", new Action());
         model.addAttribute("etats", actionService.getEtats());
+
         return "ajouterAction";
     }
 
     @PostMapping("ajouterAction")
     public String ajouterAction(Action action)
     {
+        action.setDateCreation(new Date(System.currentTimeMillis()));
         Action a = actionService.ajouterAction(action);
         return "redirect:/";
     }
